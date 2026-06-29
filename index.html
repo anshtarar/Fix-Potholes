@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pothole Report</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel identity-panel" id="identityPanel">
+        <div class="brand-row">
+          <div class="mark" aria-hidden="true">PR</div>
+          <div>
+            <p class="eyebrow">Road safety report</p>
+            <h1>Pothole Report</h1>
+          </div>
+        </div>
+
+        <form id="emailForm" class="form-stack">
+          <label for="userEmail">Your email address</label>
+          <input id="userEmail" name="userEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <button class="primary-action" type="submit">Continue</button>
+        </form>
+      </section>
+
+      <section class="workspace is-hidden" id="reportWorkspace" aria-live="polite">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Reporter</p>
+            <h2 id="reporterEmail">Not set</h2>
+          </div>
+          <button class="ghost-action" id="changeEmailButton" type="button">Change</button>
+        </header>
+
+        <section class="camera-stage" aria-label="Camera and pothole photo">
+          <video id="cameraFeed" class="media-view" autoplay playsinline muted></video>
+          <canvas id="photoCanvas" class="is-hidden"></canvas>
+          <img id="photoPreview" class="media-view is-hidden" alt="Captured pothole">
+          <div class="media-empty" id="mediaEmpty">
+            <span class="camera-symbol" aria-hidden="true"></span>
+            <strong>No photo yet</strong>
+          </div>
+        </section>
+
+        <div class="action-grid">
+          <button class="secondary-action" id="openCameraButton" type="button">Open camera</button>
+          <button class="primary-action" id="captureButton" type="button" disabled>Capture photo</button>
+          <button class="secondary-action" id="retakeButton" type="button" disabled>Retake</button>
+        </div>
+
+        <section class="panel compact-panel">
+          <label class="section-label">Danger level</label>
+          <div class="segmented-control" role="radiogroup" aria-label="Danger level">
+            <label>
+              <input type="radio" name="dangerLevel" value="Low" checked>
+              <span>Low</span>
+            </label>
+            <label>
+              <input type="radio" name="dangerLevel" value="Medium">
+              <span>Medium</span>
+            </label>
+            <label>
+              <input type="radio" name="dangerLevel" value="High">
+              <span>High</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel report-panel">
+          <div class="report-image-wrap">
+            <img id="finalImage" alt="Pothole report preview">
+            <div class="image-placeholder" id="imagePlaceholder">Photo preview</div>
+          </div>
+
+          <div class="location-card">
+            <p class="eyebrow">Detected location</p>
+            <p id="locationText">Waiting for location permission</p>
+            <a id="mapLink" class="map-link is-hidden" target="_blank" rel="noreferrer">Open map</a>
+          </div>
+
+          <label for="authorityEmail">Authority email</label>
+          <input id="authorityEmail" type="email" placeholder="authority@example.gov.in">
+
+          <label for="notes">Notes</label>
+          <textarea id="notes" rows="3" placeholder="Road name, landmark, or lane details"></textarea>
+
+          <div class="send-row">
+            <button class="primary-action" id="sendReportButton" type="button" disabled>Prepare email</button>
+            <button class="secondary-action" id="downloadImageButton" type="button" disabled>Download image</button>
+          </div>
+        </section>
+
+        <p class="status-line" id="statusLine" role="status"></p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
